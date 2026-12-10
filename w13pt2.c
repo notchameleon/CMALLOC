@@ -48,8 +48,40 @@ int main()
     free(pointer);
     pointer = NULL;
 
+    int original[] = {4, 8, 12, 16};
+    size_t numSize = sizeof original /  sizeof original[0];
 
+    int *reversed = reverse_copy(original, numSize);
 
+    if (reversed == NULL) {
+
+        fprintf(stderr, "Could not create the reversed array.\n");
+
+        return 1;
+
+    }
+
+ 
+
+    printf("Original:");
+
+    for (size_t i = 0; i < numSize; ++i)
+
+        printf(" %d", original[i]);
+
+ 
+
+    printf("\nReversed:");
+
+    for (size_t i = 0; i < numSize; ++i)
+
+        printf(" %d", reversed[i]);
+
+ 
+
+    printf("\n");
+
+    free(reversed);
 
     return 0;
 }

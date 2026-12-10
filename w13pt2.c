@@ -1,6 +1,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+
+int *reverse_copy(const int *src, size_t inputs)
+    {
+        if (inputs == 0)
+            return NULL; // return null for empty input
+        
+        int *dst = malloc( inputs * sizeof *dst); //# inputs into a primitive int dst
+
+        if (dst == NULL)
+        {
+            return NULL;  //fail before writing anything 
+        }
+
+        for (size_t i = 0; i < inputs; ++i)
+        {
+            dst[i] = src[inputs - 1 - i];  //first slot gets last source element 
+        }
+
+        return dst;
+
+
+    }
+
 int main()
 {
     //Incorrect - four issues apparently. 
@@ -24,6 +47,9 @@ int main()
 
     free(pointer);
     pointer = NULL;
+
+
+
 
     return 0;
 }
